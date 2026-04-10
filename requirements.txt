@@ -1,0 +1,36 @@
+# AutoDogShorts — Phase 1 MVP 의존성
+# Python 3.11+ 필요
+
+# AI / 영상 분석
+ultralytics>=8.0.0          # YOLOv8 강아지 감지
+opencv-python>=4.8.0        # 영상 처리 기반
+moviepy>=1.0.3              # 영상 편집 고수준 API
+numpy>=1.24.0
+
+# 이미지 처리
+Pillow>=10.0.0              # 썸네일 생성
+
+# 파일 시스템 감시
+watchdog>=3.0.0             # 폴더 이벤트 기반 감시
+
+# Telegram Bot
+python-telegram-bot>=20.0   # 비동기 Telegram Bot API
+
+# API 서버
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# DB / ORM
+sqlalchemy>=2.0.0           # ORM
+psycopg2-binary>=2.9.0      # PostgreSQL 드라이버
+
+# 설정 / 환경변수
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-dotenv>=1.0.0
+PyYAML>=6.0
+
+# 로깅 / CLI
+loguru>=0.7.0               # 구조화 로깅
+typer>=0.9.0                # CLI 인터페이스
+rich>=13.0.0                # CLI 출력 포맷
