@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoDogShorts | Premium AI Shorts Creation</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <main class="main-grid">
+            <!-- Left Panel: Controls & Uploads -->
+            <div class="left-panel">
+                <header class="sidebar-header">
+                    <div class="logo">
+                        <span class="emoji">🐶</span>
+                        <h1>AutoDog<span>Shorts</span></h1>
+                    </div>
+                    <p class="subtitle">🐶 Tom & Jerry 앙숙 코미디 숏츠 메이커</p>
+                </header>
+
+                <section class="upload-section">
+                    <div class="upload-grid">
+                        <div class="upload-card" id="card-a">
+                            <div class="card-label">Character A (토리)</div>
+                            <label for="file-a" class="drop-zone" id="drop-zone-a">
+                                <input type="file" id="file-a" accept="image/*" hidden>
+                                <div class="drop-zone-content">
+                                    <div class="icon">📸</div>
+                                    <p>클릭/드래그</p>
+                                </div>
+                                <img id="preview-a" class="preview-img hidden">
+                            </label>
+                        </div>
+                        <div class="upload-card" id="card-b">
+                            <div class="card-label">Character B (장비)</div>
+                            <label for="file-b" class="drop-zone" id="drop-zone-b">
+                                <input type="file" id="file-b" accept="image/*" hidden>
+                                <div class="drop-zone-content">
+                                    <div class="icon">📸</div>
+                                    <p>클릭/드래그</p>
+                                </div>
+                                <img id="preview-b" class="preview-img hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                        <button id="btn-generate" class="btn-primary" disabled>
+                            <span class="btn-text">Generate Tikitaka</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="progress-section hidden" id="progress-area">
+                    <div class="glass-panel">
+                        <div class="progress-header">
+                            <h2 id="status-msg">준비 중...</h2>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="progress-bar"></div>
+                        </div>
+                        <ul class="status-steps">
+                            <li class="step" id="step-1">Script</li>
+                            <li class="step" id="step-2">Render</li>
+                            <li class="step" id="step-3">Encoding</li>
+                            <li class="step" id="step-4">Mixing</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <footer class="sidebar-footer">
+                    <p>&copy; 2026 AutoDogShorts</p>
+                    <p class="version">v1.2.0 • Premium Edition</p>
+                </footer>
+            </div>
+
+            <!-- Right Panel: Video Preview -->
+            <div class="right-panel">
+                <div class="preview-container">
+                    <div class="video-window">
+                        <!-- Placeholder/Intro shown before video is ready -->
+                        <div id="video-placeholder" class="placeholder-content">
+                            <div class="placeholder-visual">
+                                <div class="pulse-circle"></div>
+                                <span class="placeholder-emoji">🎬</span>
+                            </div>
+                            <h3>Waiting for Production</h3>
+                            <p>이미지를 업로드하고 생성을 눌러주세요.</p>
+                        </div>
+                        
+                        <!-- The actual result video -->
+                        <div id="result-wrapper" class="hidden">
+                            <video id="result-video" controls playsinline loop></video>
+                            <div class="video-overlay">
+                                <a id="btn-download" href="#" download class="btn-download-fab">
+                                    <span class="dl-icon">⬇️</span>
+                                </a>
+                                <button id="btn-restart" class="btn-restart-fab">
+                                    <span class="rs-icon">🔄</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

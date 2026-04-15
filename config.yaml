@@ -1,0 +1,64 @@
+# AutoDogShorts 전체 설정 파일
+# 모든 설정값은 이 파일을 통해 관리합니다.
+# 민감 정보(토큰, DB URL)는 .env에서 로드합니다.
+
+project:
+  name: AutoDogShorts
+  version: 1.0.0
+  dog_a_name: "토리"        # 강아지 A 이름
+  dog_b_name: "장비"        # 강아지 B 이름
+  channel_name: "토리장비일상"   # 채널명 (썸네일·아웃트로에 사용)
+
+paths:
+  raw_input: "./raw"
+  output: "./output"
+  bgm_dir: "./assets/bgm"
+  intro_template: "./assets/intro/intro_template.png"
+  outro_template: "./assets/outro/outro_template.png"
+  logs: "./logs"
+
+video:
+  target_width: 1080
+  target_height: 1920
+  fps: 60
+  codec: "libx264"
+  crf: 18                   # 화질 (낮을수록 고화질, 18~23 권장)
+  target_duration: 60       # 목표 Shorts 길이 (초)
+  intro_duration: 3         # 인트로 길이 (초)
+  outro_duration: 4         # 아웃트로 길이 (초)
+
+analyzer:
+  yolo_model: "yolov8n.pt"  # nano 모델 (속도 우선), 정확도 필요 시 yolov8m.pt
+  dog_class_id: 16          # COCO dataset 기준 dog class
+  min_dog_confidence: 0.5
+  min_both_dogs_ratio: 0.4  # 전체 영상 중 2마리 동시 등장 최소 비율
+  min_proximity_score: 0.3  # 두 강아지 근접도 임계값
+  highlight_top_n: 10       # 추출할 하이라이트 클립 수
+
+editor:
+  action_clip_duration: [0.5, 2.5]    # 액션 클립 길이 범위 (초)
+  reaction_clip_duration: [0.5, 1.5]  # 리액션 클립 길이 범위 (초)
+  slow_motion_speed: 0.4              # 슬로우모션 배속
+  slow_motion_top_k: 3               # 슬로우모션 적용할 최상위 하이라이트 수
+  color_saturation_boost: 1.15        # 채도 부스트 배율
+  vignette_strength: 0.15             # 비네팅 강도
+
+bgm:
+  master_volume_db: -10     # BGM 최종 볼륨 (dBFS)
+  original_audio_db: -18   # 원본 오디오 볼륨
+  keep_original_audio: true
+  fade_in_sec: 0.8
+  fade_out_sec: 1.5
+
+quality_filter:
+  min_resolution: [720, 1280]   # 최소 해상도 [width, height]
+  min_brightness: 50
+  max_brightness: 220
+  max_blur_variance: 100        # 라플라시안 분산 임계값 (낮으면 블러)
+
+database:
+  url: "${DATABASE_URL}"        # .env에서 로드
+
+telegram:
+  token: "${TELEGRAM_BOT_TOKEN}"
+  chat_id: "${TELEGRAM_CHAT_ID}"
